@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anderson Oliveira – Currículo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ─────────────────────────────────────── */
+    .page {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      background: #1a3c5e;
+      color: #fff;
+      padding: 2.5rem 2.5rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #2e86c1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .header-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+
+    .header-text .role {
+      font-size: 1.05rem;
+      color: #aed6f1;
+      margin-bottom: 1rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.5rem;
+      font-size: .88rem;
+      color: #d6eaf8;
+    }
+
+    .contact-grid span { display: flex; align-items: center; gap: .35rem; }
+    .contact-grid .icon { font-size: 1rem; }
+
+    /* ── Body ────────────────────────────────────────── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    /* ── Sidebar ─────────────────────────────────────── */
+    aside {
+      background: #eaf2fb;
+      padding: 2rem 1.5rem;
+      border-right: 1px solid #d4e6f1;
+    }
+
+    /* ── Main content ────────────────────────────────── */
+    main {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* ── Section titles ──────────────────────────────── */
+    .section-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #1a3c5e;
+      border-bottom: 2px solid #2e86c1;
+      padding-bottom: .3rem;
+      margin-bottom: 1rem;
+    }
+
+    section { margin-bottom: 1.8rem; }
+
+    /* ── Skills ──────────────────────────────────────── */
+    .skill-group { margin-bottom: 1rem; }
+    .skill-group h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1a3c5e;
+      margin-bottom: .4rem;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .skill-list li {
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .skill-list li::before {
+      content: "▸";
+      color: #2e86c1;
+      flex-shrink: 0;
+    }
+
+    /* ── Languages ───────────────────────────────────── */
+    .lang-item { margin-bottom: .6rem; }
+    .lang-item .lang-name { font-size: .9rem; font-weight: 600; }
+    .lang-item .lang-level {
+      font-size: .78rem;
+      color: #7f8c8d;
+    }
+
+    /* ── Experience ──────────────────────────────────── */
+    .job { margin-bottom: 1.5rem; }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
+    .job-title { font-size: 1rem; font-weight: 700; color: #1a3c5e; }
+    .job-period {
+      font-size: .8rem;
+      color: #7f8c8d;
+      white-space: nowrap;
+    }
+    .job-company {
+      font-size: .9rem;
+      color: #2e86c1;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+    .job-duties {
+      list-style: none;
+      padding: 0;
+    }
+    .job-duties li {
+      font-size: .88rem;
+      padding-left: 1rem;
+      position: relative;
+      margin-bottom: .3rem;
+    }
+    .job-duties li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #2e86c1;
+    }
+
+    /* ── Education ───────────────────────────────────── */
+    .edu-item { margin-bottom: 1rem; }
+    .edu-degree { font-size: .95rem; font-weight: 700; color: #1a3c5e; }
+    .edu-institution { font-size: .88rem; color: #2e86c1; font-weight: 600; }
+    .edu-period { font-size: .8rem; color: #7f8c8d; }
+
+    /* ── Certifications ──────────────────────────────── */
+    .cert-item { margin-bottom: .6rem; }
+    .cert-name { font-size: .88rem; font-weight: 600; }
+    .cert-issuer { font-size: .8rem; color: #7f8c8d; }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 680px) {
+      header { flex-direction: column; align-items: center; text-align: center; }
+      .contact-grid { justify-content: center; }
+      .body { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid #d4e6f1; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── HEADER ──────────────────────────────────── -->
+    <header>
+      <div class="avatar">AO</div>
+      <div class="header-text">
+        <h1>Anderson Oliveira</h1>
+        <p class="role">Analista de Redes &amp; Infraestrutura em Nuvem</p>
+        <div class="contact-grid">
+          <span><span class="icon">📍</span> Brasil</span>
+          <span><span class="icon">💼</span>
+            <a href="https://github.com/Olivermovies" target="_blank" rel="noopener">github.com/Olivermovies</a>
+          </span>
+          <span><span class="icon">🔗</span>
+            <a href="https://www.linkedin.com/in/anderson-oliveira" target="_blank" rel="noopener">LinkedIn</a>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── BODY ────────────────────────────────────── -->
+    <div class="body">
+
+      <!-- ── SIDEBAR ─────────────────────────────── -->
+      <aside>
+
+        <section>
+          <h2 class="section-title">Habilidades Técnicas</h2>
+
+          <div class="skill-group">
+            <h4>Redes</h4>
+            <ul class="skill-list">
+              <li>TCP/IP, DNS, DHCP, VPN</li>
+              <li>Roteamento e Comutação</li>
+              <li>Firewalls &amp; IDS/IPS</li>
+              <li>Monitoramento de Rede</li>
+              <li>Wi-Fi corporativo</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Nuvem</h4>
+            <ul class="skill-list">
+              <li>Microsoft Azure</li>
+              <li>Azure Virtual Network</li>
+              <li>Azure AD / Entra ID</li>
+              <li>Azure Monitor &amp; Defender</li>
+              <li>Infraestrutura como Código</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Segurança da Informação</h4>
+            <ul class="skill-list">
+              <li>Gestão de políticas de segurança</li>
+              <li>Análise de vulnerabilidades</li>
+              <li>Resposta a incidentes</li>
+              <li>Conscientização em segurança</li>
+              <li>Conformidade e controles</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4>Ferramentas &amp; Sistemas</h4>
+            <ul class="skill-list">
+              <li>Windows Server</li>
+              <li>Linux (Ubuntu, CentOS)</li>
+              <li>Active Directory</li>
+              <li>Git &amp; GitHub</li>
+              <li>PowerShell</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Idiomas</h2>
+          <div class="lang-item">
+            <div class="lang-name">Português</div>
+            <div class="lang-level">Nativo</div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-name">Inglês</div>
+            <div class="lang-level">Intermediário / Técnico</div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- ── MAIN ────────────────────────────────── -->
+      <main>
+
+        <section>
+          <h2 class="section-title">Perfil Profissional</h2>
+          <p style="font-size:.9rem">
+            Profissional de TI com experiência em redes, infraestrutura e segurança da informação.
+            Busco uma posição como <strong>Analista de Redes</strong> ou
+            <strong>Analista de Infraestrutura em Nuvem</strong>, aplicando minha vivência
+            em ambientes Azure, monitoramento de redes e gestão de políticas de segurança
+            corporativa para contribuir com a eficiência e a resiliência dos sistemas da organização.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-title">Experiência Profissional</h2>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Analista de Redes e Infraestrutura</span>
+              <span class="job-period">2021 – Atual</span>
+            </div>
+            <div class="job-company">Empresa de Tecnologia – Brasil</div>
+            <ul class="job-duties">
+              <li>Administração e monitoramento da infraestrutura de redes corporativas (LAN/WAN/Wi-Fi).</li>
+              <li>Gestão e implementação de políticas de segurança corporativa e controles de acesso.</li>
+              <li>Suporte e configuração de ambientes Microsoft Azure, incluindo VMs, VNets e Azure AD.</li>
+              <li>Resposta a incidentes de segurança, análise de logs e mitigação de ameaças.</li>
+              <li>Elaboração de relatórios de disponibilidade e desempenho de rede.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Suporte em TI e Infraestrutura</span>
+              <span class="job-period">2018 – 2021</span>
+            </div>
+            <div class="job-company">Empresa de Serviços – Brasil</div>
+            <ul class="job-duties">
+              <li>Configuração e manutenção de equipamentos de rede (switches, roteadores, firewalls).</li>
+              <li>Administração de servidores Windows Server e Active Directory.</li>
+              <li>Atendimento a chamados de suporte técnico de nível 2.</li>
+              <li>Implantação e documentação de procedimentos de backup e recuperação de dados.</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section>
+          <h2 class="section-title">Formação Acadêmica</h2>
+
+          <div class="edu-item">
+            <div class="edu-degree">Tecnólogo em Redes de Computadores</div>
+            <div class="edu-institution">Instituição de Ensino Superior – Brasil</div>
+            <div class="edu-period">Concluído</div>
+          </div>
+
+        </section>
+
+        <section>
+          <h2 class="section-title">Certificações</h2>
+
+          <div class="cert-item">
+            <div class="cert-name">Versionamento de Código com Git e GitHub</div>
+            <div class="cert-issuer">DIO – Digital Innovation One</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Cybersecurity Awareness</div>
+            <div class="cert-issuer">Treinamento Corporativo</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Microsoft Azure Fundamentals (AZ-900) <em style="color:#7f8c8d;font-style:normal">(em andamento)</em></div>
+            <div class="cert-issuer">Microsoft</div>
+          </div>
+
+        </section>
+
+      </main>
+    </div><!-- /.body -->
+
+  </div><!-- /.page -->
+</body>
+</html>
